@@ -1,0 +1,20 @@
+[package]
+name = "sozune-crowdsec"
+version = "0.1.0"
+edition = "2021"
+description = "A CrowdSec bouncer as an http-wasm plugin for Sōzune."
+license = "MIT"
+repository = "https://github.com/kemeter/sozune-crowdsec"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dev-dependencies]
+# Used by the integration test to load the compiled guest and serve its
+# http_fetch calls with a fake LAPI. Local path during development.
+http-wasm-host = { path = "../http-wasm" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
